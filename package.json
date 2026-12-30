@@ -1,0 +1,28 @@
+{
+  "name": "whatsup",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "no-copy",
+  "scripts": {
+    "test": "vitest run",
+    "build:pages": "tsc --noEmit && vite build --mode pages",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
