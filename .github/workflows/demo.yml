@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:pages
+      - run: cp LICENSE dist/
       - name: Publish only the demo build
         uses: peaceiris/actions-gh-pages@v4
         with:
