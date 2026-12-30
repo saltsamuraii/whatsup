@@ -23,11 +23,18 @@ jobs:
       - run: npm test
       - run: npm run build:pages
       - run: cp LICENSE dist/
-      - name: Publish only the demo build
-        uses: peaceiris/actions-gh-pages@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          deploy_key: ${{ secrets.DEMO_DEPLOY_KEY }}
-          external_repository: ${{ github.repository_owner }}/whatsup-demo
-          publish_branch: main
-          publish_dir: ./dist
-          keep_files: false
+          path: dist
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
